@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4ed">
+  <title>Дневник Ромы</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#today"><span class="brand-mark" data-icon="sparkles"></span><span>Дневник продуктивности</span></a>
+    <div class="top-actions">
+      <a class="text-button home-link" href="#today" hidden><span data-icon="left"></span>Главная</a>
+      <button class="date-button" id="date-button" type="button" aria-label="Выбрать дату" hidden><span data-icon="calendar"></span><span id="header-date"></span></button>
+      <span class="year-mark"><span data-icon="sparkles"></span> 2027</span>
+    </div>
+  </header>
+
+  <main class="content">
+    <div id="home-screen">
+      <section class="hero" aria-labelledby="greeting">
+        <div class="hero-copy">
+          <div class="hero-kicker"><span data-icon="sparkles"></span> НОВЫЙ ГОД · 2027</div>
+          <h1 id="greeting" tabindex="-1">С Новым годом,<br>Ромчик<span>!</span></h1>
+          <p>Я знаю, сколько в тебе потенциала. Пусть в этом году у тебя будет больше дней, которыми ты гордишься. Разъеби этот год, брат. Я в тебя верю.</p>
+          <span class="hero-signature">Твой лучший друг, Егор</span>
+        </div>
+        <span class="hero-star" aria-hidden="true">✦</span>
+      </section>
+
+      <section class="directory" aria-labelledby="directory-title">
+        <div class="directory-heading"><h2 id="directory-title">Твой дневник</h2><a href="#letter" class="letter-link">Письмо от Егора <span aria-hidden="true">↓</span></a></div>
+        <nav class="section-grid" id="section-grid" aria-label="Разделы дневника"></nav>
+      </section>
+
+      <section class="letter" id="letter" aria-labelledby="letter-title">
+        <div class="letter-photo">
+          <img id="gift-photo" alt="Совместная фотография Ромы и Егора" hidden>
+          <div id="photo-placeholder"><span data-icon="camera"></span><span>Место для нашей фотографии</span></div>
+        </div>
+        <div class="letter-copy">
+          <span class="letter-spark" data-icon="sparkles"></span>
+          <h2 id="letter-title">Лично от меня</h2>
+          <p id="gift-message">Ром, с Новым годом! Желаю тебе смелости взяться за то, что давно откладывал, и терпения продолжать, когда первый запал пройдёт. У тебя получится. Если захочешь поговорить или просто выдохнуть — я рядом.</p>
+          <div class="letter-actions">
+            <button type="button" class="text-button" id="edit-gift"><span data-icon="pen"></span>Оформить поздравление</button>
+            <button type="button" class="primary-button" id="download-gift" hidden>Скачать подарок</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div id="detail-screen" hidden>
+      <section class="detail-cover" id="detail-cover">
+        <span class="cover-icon" id="cover-icon"></span>
+        <div><h1 id="detail-title" tabindex="-1"></h1><p id="detail-wish"></p><small>— Егор</small></div>
+        <span class="cover-decoration" aria-hidden="true">✧</span>
+      </section>
+
+      <section class="week panel" aria-label="Выбор дня">
+        <div class="week-heading">
+          <div><h2 id="month-label"></h2><button class="today-link" id="jump-today" type="button">Сегодня</button></div>
+          <div class="week-actions">
+            <button type="button" class="icon-button" id="prev-week" aria-label="Предыдущая неделя"><span data-icon="left"></span></button>
+            <button type="button" class="icon-button" id="next-week" aria-label="Следующая неделя"><span data-icon="right"></span></button>
+          </div>
+        </div>
+        <div class="week-days" id="week-days"></div>
+      </section>
+
+      <section class="panel card" data-screen="goals" hidden>
+        <h2>Планы на выбранный период</h2>
+        <div class="goal-tabs" role="group" aria-label="Период цели">
+          <button type="button" data-period="week" aria-pressed="true">Неделя</button>
+          <button type="button" data-period="month" aria-pressed="false">Месяц</button>
+          <button type="button" data-period="year" aria-pressed="false">Год</button>
+        </div>
+        <p class="period-label" id="goal-period"></p>
+        <ul class="items" id="goal-list"></ul>
+        <form class="add-form" id="goal-form">
+          <input id="goal-input" aria-label="Новая цель" placeholder="Добавить цель" required maxlength="160" autocomplete="off">
+          <button type="submit" class="add-button" aria-label="Добавить цель"><span data-icon="plus"></span></button>
+        </form>
+      </section>
+
+      <section class="panel card" data-screen="tasks" hidden>
+        <div class="card-heading"><h2>Список дел</h2><span class="count" id="task-count" aria-live="polite">0 из 0</span></div>
+        <ul class="items" id="task-list"></ul>
+        <form class="add-form" id="task-form">
+          <input id="task-input" aria-label="Новая задача" placeholder="Добавить задачу" required maxlength="160" autocomplete="off">
+          <button type="submit" class="add-button" aria-label="Добавить задачу"><span data-icon="plus"></span></button>
+        </form>
+      </section>
+
+      <section class="panel card" data-screen="money" hidden>
+        <h2>Доходы и расходы</h2>
+        <div class="money-summary" aria-live="polite">
+          <div><span>Заработал</span><strong id="income-total"></strong></div>
+          <div><span>Потратил</span><strong id="expense-total"></strong></div>
+          <div><span>Разница за день</span><strong id="balance-total"></strong></div>
+        </div>
+        <form class="money-form" id="money-form">
+          <label>Операция<select id="money-kind"><option value="expense">Расход</option><option value="income">Доход</option></select></label>
+          <label>Сумма в ₽<input id="money-amount" type="text" inputmode="decimal" pattern="[0-9]+([.,][0-9]{1,2})?" placeholder="0,00" required maxlength="12"></label>
+          <label>За что<input id="money-note" placeholder="Например, обед" maxlength="160"></label>
+          <button type="submit" class="primary-button">Добавить</button>
+        </form>
+        <ul class="items money-list" id="money-list"></ul>
+      </section>
+
+      <section class="panel card" data-screen="sleep" hidden>
+        <h2>Ночь перед выбранным днём</h2>
+        <div class="sleep-inputs">
+          <label>Лёг спать<input type="time" id="bedtime" aria-describedby="sleep-feedback"></label>
+          <label>Проснулся<input type="time" id="wake" aria-describedby="sleep-feedback"></label>
+        </div>
+        <div class="sleep-feedback" id="sleep-feedback" aria-live="polite"><span data-icon="sparkles"></span><p id="sleep-message"></p></div>
+      </section>
+
+      <section class="panel card" data-screen="habits" hidden>
+        <h2>Твоя серия</h2>
+        <div class="habit-count"><strong id="smoke-days">—</strong><span id="smoke-unit">дней подряд</span></div>
+        <p class="habit-tip" id="smoke-tip"></p>
+        <div class="habit-actions">
+          <button type="button" class="secondary-button" id="smoke-start"><span data-icon="calendar"></span><span id="smoke-start-label">Начать отсчёт</span></button>
+          <button type="button" class="text-button" id="smoke-reset" hidden>Сбросить</button>
+        </div>
+        <fieldset class="checkin" id="nicotine-choice">
+          <legend>Отметка за выбранный день</legend>
+          <div class="choice-row">
+            <button type="button" data-choice="clear" aria-pressed="false">День без никотина</button>
+            <button type="button" data-choice="used" aria-pressed="false">Употреблял никотин</button>
+          </div>
+        </fieldset>
+        <p class="field-help">Отметка об употреблении прерывает серию с этой даты.</p>
+        <label>Что помогло или что вызвало тягу?<textarea id="nicotine-note" placeholder="Короткая заметка для себя…" maxlength="3000"></textarea></label>
+      </section>
+
+      <section class="panel card" data-screen="mood" hidden>
+        <fieldset class="checkin" id="mood-choice">
+          <legend>Как ты сегодня себя чувствовал?</legend>
+          <div class="choice-row">
+            <button type="button" data-choice="1" aria-pressed="false"><span aria-hidden="true">😞</span> Тяжело</button>
+            <button type="button" data-choice="2" aria-pressed="false"><span aria-hidden="true">🙁</span> Так себе</button>
+            <button type="button" data-choice="3" aria-pressed="false"><span aria-hidden="true">😐</span> Нормально</button>
+            <button type="button" data-choice="4" aria-pressed="false"><span aria-hidden="true">🙂</span> Хорошо</button>
+            <button type="button" data-choice="5" aria-pressed="false"><span aria-hidden="true">😄</span> Отлично</button>
+          </div>
+        </fieldset>
+        <label>Что повлияло на твоё настроение?<textarea id="mood-note" placeholder="Пара слов о том, что запомнилось…" maxlength="3000"></textarea></label>
+      </section>
+
+      <section class="panel card" data-screen="evening" hidden>
+        <fieldset class="checkin" id="rating-choice">
+          <legend>Как ты оцениваешь свой день?</legend>
+          <div class="choice-row" id="rating-buttons"></div>
+          <div class="scale-labels"><span>Тяжёлый</span><span>Отличный</span></div>
+        </fieldset>
+        <div class="questions">
+          <label>Что я сегодня сделал, чтобы стать лучше, чем вчера?<textarea id="reflection" placeholder="Какой шаг я сделал?.." maxlength="3000"></textarea></label>
+          <label>Что мне сделать, чтобы завтра было лучше?<textarea id="tomorrow" placeholder="Одно конкретное действие…" maxlength="3000"></textarea></label>
+        </div>
+      </section>
+
+      <div class="detail-bottom"><a class="text-button" href="#today"><span data-icon="left"></span>Все разделы</a><a class="text-button" id="evening-link" href="#evening">Подвести итог дня <span data-icon="right"></span></a></div>
+    </div>
+  </main>
+
+  <dialog id="date-dialog">
+    <form method="dialog" class="dialog-form">
+      <h2>Выбрать день</h2>
+      <label>Дата<input type="date" id="pick-date" min="1900-01-01" max="2099-12-31" required></label>
+      <div class="dialog-actions">
+        <button class="text-button" type="submit" value="cancel" formnovalidate>Отмена</button>
+        <button class="primary-button" type="submit" value="save">Открыть</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="smoke-dialog">
+    <form method="dialog" class="dialog-form">
+      <h2>Отсчёт без никотина</h2>
+      <label>Первый день без никотина<input type="date" id="smoke-date" min="1900-01-01" required></label>
+      <div class="dialog-actions">
+        <button class="text-button" type="submit" value="cancel" formnovalidate>Отмена</button>
+        <button class="primary-button" type="submit" value="save">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="reset-dialog">
+    <form method="dialog" class="dialog-form">
+      <h2>Сбросить отсчёт?</h2>
+      <p>Дата начала удалится. Дневные отметки и заметки сохранятся.</p>
+      <div class="dialog-actions">
+        <button class="text-button" type="submit" value="cancel">Отмена</button>
+        <button class="primary-button" type="submit" value="reset">Сбросить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="gift-dialog">
+    <form class="dialog-form" id="gift-form">
+      <h2>Поздравление для Ромы</h2>
+      <label>Твоё пожелание<textarea id="gift-text" maxlength="3000"></textarea></label>
+      <label>Совместная фотография<input type="file" id="gift-file" accept="image/*"></label>
+      <label class="inline-label" id="remove-photo-row" hidden><input type="checkbox" id="remove-photo">Убрать текущую фотографию</label>
+      <p id="gift-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button class="text-button" type="button" id="cancel-gift">Отмена</button>
+        <button class="primary-button" type="submit" id="save-gift">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="storage-status" class="storage-status" role="status" hidden></div>
+  <script type="application/json" id="gift-customization">{}</script>
+</body>
+</html>
